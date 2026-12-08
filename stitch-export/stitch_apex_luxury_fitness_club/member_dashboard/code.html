@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Dashboard — Apex Fitness Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#0A0A0A',
+        'matte-charcoal': '#141416',
+        'elevated-charcoal': '#1B1B1D',
+        'charcoal-border': '#303032',
+        'champagne-gold': '#C5A059',
+        'on-champagne-gold': '#0A0A0A',
+        'warm-amber-glow': '#E5C17B',
+        'gold-muted': '#412D00',
+        'gold-tint': '#261900',
+        'crisp-white': '#F5F5F7',
+        'silver-gray': '#8E8E93',
+        'success': '#4ADE80',
+        'on-success': '#0A0A0A',
+        'error': '#FF5449',
+        'on-error': '#0A0A0A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '80px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '3.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '2.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '1.6px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-black text-crisp-white font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-obsidian-black" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full lg:w-72 shrink-0 min-h-[1024px] bg-matte-charcoal border-b lg:border-b-0 lg:border-r border-champagne-gold/25 flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Monogram -->
+        <a href="../landing-home/LandingHome.html" class="flex items-center gap-3 pb-gutter-lg border-b border-charcoal-border">
+          <div class="w-10 h-10 rounded-sm border border-champagne-gold/60 bg-obsidian-black flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-champagne-gold tracking-widest">AF</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-crisp-white uppercase tracking-widest">APEX FITNESS</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Member Sanctuary</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Dashboard Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center gap-3 px-4 py-3 rounded-sm bg-elevated-charcoal border border-champagne-gold/30 text-crisp-white">
+            <span class="material-symbols-outlined text-title-md text-champagne-gold" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md">Overview</span>
+          </a>
+          <a href="#membership" class="flex items-center gap-3 px-4 py-3 rounded-sm text-silver-gray hover:text-crisp-white hover:bg-elevated-charcoal/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">card_membership</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">My Membership</span>
+          </a>
+          <a href="#billing" class="flex items-center gap-3 px-4 py-3 rounded-sm text-silver-gray hover:text-crisp-white hover:bg-elevated-charcoal/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Billing &amp; Invoices</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-3 px-4 py-3 rounded-sm text-silver-gray hover:text-crisp-white hover:bg-elevated-charcoal/50 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Member Identity Footer -->
+      <div class="pt-gutter-lg border-t border-charcoal-border flex items-center justify-between gap-3">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-body text-title-md text-crisp-white">Arjun Mehta</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Member #AF-0148</span>
+        </div>
+        <a href="../auth-portal/MemberAuth.html" aria-label="Sign Out" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-charcoal-border text-silver-gray hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 p-gutter-xl max-w-6xl w-full flex flex-col gap-gutter-xl">
+
+      <!-- Top Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-charcoal-border pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Worli Flagship • Mumbai</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-crisp-white uppercase">MEMBER OVERVIEW</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-silver-gray">Locker #B-19 Assigned</span>
+        </div>
+      </header>
+
+      <!-- Top Grid: Active Membership VIP Card + Membership Progress -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Active Membership Card (7 cols) -->
+        <article id="membership" class="xl:col-span-7 bg-gradient-to-br from-elevated-charcoal via-matte-charcoal to-obsidian-black border border-champagne-gold rounded p-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg ring-1 ring-champagne-gold/25">
+          <div class="flex flex-col justify-between gap-gutter-xl h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-warm-amber-glow uppercase">APEX BLACK — ACTIVE</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-crisp-white uppercase">Arjun Mehta</h2>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-silver-gray tabular-nums">ID: AF-BLK-2026-0148</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xl pt-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Valid Until</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-crisp-white tabular-nums">12 Sep 2027</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Guest Passes</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-warm-amber-glow uppercase">Unlimited</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- High-Contrast Digital QR Check-In Pass -->
+          <div class="flex flex-col items-center gap-gutter-sm bg-obsidian-black border border-champagne-gold/40 rounded p-gutter-md shrink-0">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Digital QR Check-In Pass">
+              <rect width="24" height="24" fill="#0A0A0A"></rect>
+              <rect x="2" y="2" width="7" height="7" stroke="#C5A059" stroke-width="1.5"></rect>
+              <rect x="4" y="4" width="3" height="3" fill="#F5F5F7"></rect>
+              <rect x="15" y="2" width="7" height="7" stroke="#C5A059" stroke-width="1.5"></rect>
+              <rect x="17" y="4" width="3" height="3" fill="#F5F5F7"></rect>
+              <rect x="2" y="15" width="7" height="7" stroke="#C5A059" stroke-width="1.5"></rect>
+              <rect x="4" y="17" width="3" height="3" fill="#F5F5F7"></rect>
+              <rect x="11" y="2" width="2" height="2" fill="#F5F5F7"></rect>
+              <rect x="11" y="6" width="2" height="2" fill="#C5A059"></rect>
+              <rect x="2" y="11" width="2" height="2" fill="#F5F5F7"></rect>
+              <rect x="6" y="11" width="2" height="2" fill="#C5A059"></rect>
+              <rect x="10" y="10" width="4" height="4" fill="#F5F5F7"></rect>
+              <rect x="16" y="11" width="2" height="2" fill="#C5A059"></rect>
+              <rect x="20" y="11" width="2" height="2" fill="#F5F5F7"></rect>
+              <rect x="11" y="16" width="2" height="2" fill="#F5F5F7"></rect>
+              <rect x="15" y="15" width="3" height="3" fill="#C5A059"></rect>
+              <rect x="20" y="16" width="2" height="2" fill="#F5F5F7"></rect>
+              <rect x="12" y="20" width="2" height="2" fill="#C5A059"></rect>
+              <rect x="16" y="20" width="2" height="2" fill="#F5F5F7"></rect>
+              <rect x="20" y="20" width="2" height="2" fill="#C5A059"></rect>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Digital QR Check-In Pass</span>
+          </div>
+        </article>
+
+        <!-- Membership Progress Card (5 cols) -->
+        <article class="xl:col-span-5 bg-matte-charcoal border border-champagne-gold/25 rounded p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Annual Cycle Progress</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-champagne-gold tabular-nums">78%</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="display-lg" class="font-headline text-display-lg text-crisp-white tabular-nums">284</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-silver-gray">Days Remaining</span>
+            </div>
+
+            <!-- Progress Track -->
+            <div class="w-full h-2 rounded-full bg-obsidian-black border border-charcoal-border overflow-hidden">
+              <div class="h-full w-3/4 bg-gradient-to-r from-champagne-gold to-warm-amber-glow rounded-full"></div>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray tabular-nums">
+              Renewed on 12 Sep 2026 • 81 days elapsed of 365-day term.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="../membership-tiers/MembershipTiers.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-sm border border-champagne-gold/50 bg-transparent text-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:border-warm-amber-glow hover:bg-champagne-gold/10">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Upgrade / Renew Plan</span>
+          </a>
+        </article>
+
+      </section>
+
+      <!-- Recent Transactions Table -->
+      <section id="billing" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-crisp-white uppercase">RECENT TRANSACTIONS</h2>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Razorpay Verified Ledger</span>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-matte-charcoal border border-champagne-gold/25 rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-charcoal-border bg-elevated-charcoal">
+                <th scope="col" class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Date</span>
+                </th>
+                <th scope="col" class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Plan Name</span>
+                </th>
+                <th scope="col" class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Amount</span>
+                </th>
+                <th scope="col" class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Payment ID</span>
+                </th>
+                <th scope="col" class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Status</span>
+                </th>
+                <th scope="col" class="px-6 py-4 text-right">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Invoice</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-charcoal-border">
+              <tr class="hover:bg-elevated-charcoal/50 transition-colors duration-state-change">
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-silver-gray tabular-nums">12 Sep 2026</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Apex Black VIP (1 Year)</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white tabular-nums">₹39,999</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-silver-gray tabular-nums">pay_P9xK4mN2vQ8rL1</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm inline-flex items-center px-2.5 py-1 rounded-sm bg-success/15 text-success border border-success/30 uppercase">Paid</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <button type="button" aria-label="Download Invoice for pay_P9xK4mN2vQ8rL1" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-champagne-gold/25 text-champagne-gold hover:border-champagne-gold hover:bg-champagne-gold/10 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md">download</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-elevated-charcoal/50 transition-colors duration-state-change">
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-silver-gray tabular-nums">10 Jun 2026</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Quarterly Transformation (3 Months)</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white tabular-nums">₹12,999</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-silver-gray tabular-nums">pay_M4tB7wZ9cR2pJ6</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm inline-flex items-center px-2.5 py-1 rounded-sm bg-success/15 text-success border border-success/30 uppercase">Paid</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <button type="button" aria-label="Download Invoice for pay_M4tB7wZ9cR2pJ6" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-champagne-gold/25 text-champagne-gold hover:border-champagne-gold hover:bg-champagne-gold/10 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md">download</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-elevated-charcoal/50 transition-colors duration-state-change">
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-silver-gray tabular-nums">08 May 2026</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Monthly Access (1 Month)</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white tabular-nums">₹4,999</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-silver-gray tabular-nums">pay_K1qH8dF3nL5vY0</span>
+                </td>
+                <td class="px-6 py-4">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm inline-flex items-center px-2.5 py-1 rounded-sm bg-success/15 text-success border border-success/30 uppercase">Paid</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <button type="button" aria-label="Download Invoice for pay_K1qH8dF3nL5vY0" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-champagne-gold/25 text-champagne-gold hover:border-champagne-gold hover:bg-champagne-gold/10 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md">download</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

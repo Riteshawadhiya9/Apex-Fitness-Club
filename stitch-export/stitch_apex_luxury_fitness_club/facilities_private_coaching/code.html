@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facilities &amp; Private Coaching — Apex Fitness Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#0A0A0A',
+        'matte-charcoal': '#141416',
+        'elevated-charcoal': '#1B1B1D',
+        'charcoal-border': '#303032',
+        'champagne-gold': '#C5A059',
+        'on-champagne-gold': '#0A0A0A',
+        'warm-amber-glow': '#E5C17B',
+        'gold-muted': '#412D00',
+        'gold-tint': '#261900',
+        'crisp-white': '#F5F5F7',
+        'silver-gray': '#8E8E93',
+        'success': '#4ADE80',
+        'on-success': '#0A0A0A',
+        'error': '#FF5449',
+        'on-error': '#0A0A0A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '80px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '3.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '2.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '1.6px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-black text-crisp-white font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-obsidian-black" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar (identical shell to Landing & Memberships) -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-obsidian-black/75 border-b border-champagne-gold/25">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../landing-home/LandingHome.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-sm border border-champagne-gold/60 bg-matte-charcoal flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-champagne-gold tracking-widest">AF</span>
+          </div>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-crisp-white uppercase tracking-widest">APEX FITNESS CLUB</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../landing-home/LandingHome.html#philosophy" data-design-text-token="label-lg" class="font-body text-label-lg text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change">Philosophy</a>
+          <a href="FacilitiesCoaching.html" data-design-text-token="label-lg" class="font-body text-label-lg text-champagne-gold uppercase transition-colors duration-state-change">Facilities</a>
+          <a href="../membership-tiers/MembershipTiers.html" data-design-text-token="label-lg" class="font-body text-label-lg text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change">Memberships</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../auth-portal/MemberAuth.html" data-design-text-token="label-lg" class="font-body text-label-lg text-crisp-white hover:text-champagne-gold uppercase px-4 py-2.5 transition-colors duration-state-change">
+            Member Login
+          </a>
+          <a href="../membership-tiers/MembershipTiers.html" data-component-id="button-nav" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm border border-champagne-gold/60 bg-transparent text-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:border-warm-amber-glow hover:bg-champagne-gold/10">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Join Club</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Banner -->
+      <section class="relative border-b border-champagne-gold/25 bg-obsidian-black overflow-hidden">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section-lg flex flex-col items-start gap-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">18,000 SQ FT Architectural Sanctuary • Capped at 300 Members</span>
+          <h1 data-design-text-token="display-xl" class="font-headline text-display-xl text-crisp-white uppercase text-balance max-w-4xl">
+            ENGINEERED FOR PEAK PERFORMANCE
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-silver-gray text-pretty max-w-2xl">
+            Every square foot is calibrated for uninterrupted output—from competition-grade steel and acoustic basalt floors to clinical recovery science and private diagnostics. Strictly capped membership ensures zero wait times and complete focus.
+          </p>
+        </div>
+      </section>
+
+      <!-- Zones Showcase (Alternating Split Rows) -->
+      <section class="max-w-7xl mx-auto px-gutter-xl py-section-lg flex flex-col gap-section-lg border-b border-champagne-gold/25">
+
+        <!-- Zone 01: The Iron Sanctuary (Image Left, Specs Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 aspect-[4/3] w-full rounded overflow-hidden border border-champagne-gold/25 bg-matte-charcoal">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAy_MMB1v8DE0GYjbKTMbmEyNm6zk_nKbPmk1JMx8UizLaNtbV-N0ieztemsv44FSGCuSxweMlsIka1OIWygH_F8eo4DelvR0LoeWyFnxP9IcncydzS_P5iMmjE1mFk4njJ1gI2itMq9OTuGf6wBwvjIutXhvqhnIBDA0A84UVodS55Mhj_SkLRYTgThQOX4dvi86M477zmYA1WHhYyF2HIwI_LH3erFs6R2fJBOZkmEQIrTEMkktMs6x_-ABlk0idL" alt="The Iron Sanctuary strength floor with matte black racks and calibrated barbells" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">01 / STRENGTH &amp; CONDITIONING</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-crisp-white uppercase">The Iron Sanctuary</h2>
+            </div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-silver-gray text-pretty">
+              Built around custom matte-black power racks, acoustic deadlift platforms, and a 35-meter Sprintex turf lane under warm linear architectural lighting.
+            </p>
+            <ul class="flex flex-col gap-gutter-sm border-t border-charcoal-border pt-gutter-lg">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">12 Eleiko IPF-calibrated competition racks &amp; lifting platforms</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Custom knurled steel dumbbells up to 60 kg in 2.5 kg increments</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">35m shock-absorbing turf lane with Prowler sleds and Wattbikes</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Zone 02: Thermal & Cryo Recovery Suite (Specs Left, Image Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 lg:order-2 aspect-[4/3] w-full rounded overflow-hidden border border-champagne-gold/25 bg-matte-charcoal">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA762QLgg-qZ_2HbsJvdsQAI81R5UzMOw6Sal8w-J3NG7GWCdWijR_w6JHsRWqJjm3QEooNaRcyxQdY6SJlrabfl5lUzFI0Pccdfkat-f2kTQJOgxrHKKXZhpygd1Tj4PY7sQP4_FptxQS_GHSUKlMMUZXtY6kKw20Sm-ISg1YvRqPm8u1yA2F7gSdIn3uOdDrfO_pgO_2e-cu35MkAf4j7X1iLmMh7xcg36-1yiXeIzBOhGYNmQdx38tEJrOfowr1T-bw" alt="Thermal and Cryo Recovery Suite with dark slate plunge pools and warm LED sauna" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-6 lg:order-1 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">02 / CONTRAST THERAPY</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-crisp-white uppercase">Thermal &amp; Cryo Recovery Suite</h2>
+            </div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-silver-gray text-pretty">
+              A quiet, dimly lit restoration wing pairing dry-heat Finnish cedar and full-spectrum infrared saunas with precision-chilled slate plunge pools.
+            </p>
+            <ul class="flex flex-col gap-gutter-sm border-t border-charcoal-border pt-gutter-lg">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">90°C Finnish cedar sauna &amp; 65°C full-spectrum infrared cabins</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Dual 6°C and 10°C dark basalt cold plunge pools with UV filtration</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Private Normatec pneumatic compression &amp; red-light lounge</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Zone 03: Performance Diagnostics Lab (Image Left, Specs Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 aspect-[4/3] w-full rounded overflow-hidden border border-champagne-gold/25 bg-matte-charcoal">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBChiR0vTojLi3qdgLtJwPzOxBX4f7JbsHR_W727pdF7xy3tWfXf99w85iMLRTlO2HRUFxrtixvIx7YqKJO2AF0usoX1Sb4EYMUjaM9f1KpYLZEvo2gPsBovNM_85vR3C4sfYmysws0o-_t6byuTSSxwxUCb9QJTbkUJPDj8XnIO_XcDkN5wMg28y2iDfONdfM1kj8D8hUyvgCDH5fmZYyw1Ba__2dqeBluUn9hTrquey_jLBAEXt4O8KItFTVcIFSrYw" alt="Performance Diagnostics Lab private studio" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">03 / CLINICAL BIOMETRICS</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-crisp-white uppercase">Performance Diagnostics Lab</h2>
+            </div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-silver-gray text-pretty">
+              Clinical-grade testing removes guesswork from hypertrophy, metabolic conditioning, and longevity programming.
+            </p>
+            <ul class="flex flex-col gap-gutter-sm border-t border-charcoal-border pt-gutter-lg">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Quarterly DEXA body composition &amp; bone mineral density scans</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Metabolic cart VO2 max &amp; lactate threshold profiling</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-champagne-gold shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-crisp-white">Bespoke periodized nutrition &amp; blood biomarker blueprints</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Elite Coaching Roster -->
+      <section class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-section-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Head Performance Directors</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-crisp-white uppercase">ELITE COACHING ROSTER</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray max-w-md text-pretty">
+            Each member pairs with a dedicated Performance Director for private assessments and periodized programming.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Coach 1 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-matte-charcoal border border-champagne-gold/25 rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[3/4] w-full overflow-hidden bg-obsidian-black border-b border-champagne-gold/25">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkC0CQ96Xp1Oj1-VVrHmHiGMOpJaYbO8Uom9gOt8BNpFYxGV-0NpoKjcV_GD7VH54S7LwNZnsvSwhwQ4UY0_P0gxL2y5AdVZYmr2rCg1ZFLVz0gdaCSACugEQp4m5RaNmslvv49cos74-oHMJS2_z1Q9wwoBZFjaFgJk6BdLlLqEXV9dLeLu_NqMf7NhV2UR9chVlqI0Kda5lN4KEZSQH4nPeAqiX-wzMGCsjf6xyjS1yRcjVQ" alt="Vikram Deshmukh, Head of Strength and Hypertrophy" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm inline-flex self-start px-2.5 py-1 rounded-sm bg-elevated-charcoal border border-champagne-gold/40 text-champagne-gold uppercase">Strength &amp; Hypertrophy</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-crisp-white">Vikram Deshmukh</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-pretty">
+                  Former national powerlifting coach specializing in structural balance, maximal force output, and lean mass architecture.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <a href="../auth-portal/MemberAuth.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-sm border border-champagne-gold/50 bg-transparent text-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:border-warm-amber-glow hover:bg-champagne-gold/10">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Book Private Assessment</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Coach 2 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-matte-charcoal border border-champagne-gold/25 rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[3/4] w-full overflow-hidden bg-obsidian-black border-b border-champagne-gold/25">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBD945pVNaSupcGQ4sc6u_g1_BpyraXTTKchhCGflnMxr09v8GVft5WJVfY0pOJNtCr2VQtjRk3zUeTVo4Hz2h7pTV4xem4wH_S1Kw8EJyDCgw79rGQcmxDTf16bZgWt5q4EDSJc99sxBn2_wTLw2x6oik1glhbyYEbJvECoYrDu6nTuPaRA0lqkkgwA7js0gEEF6A6k3J0juGzWghHS0YTuSCB5NR-l7fNCBgcQ6MhfgtHz9NF" alt="Ananya Rao, Director of Athletic Conditioning" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm inline-flex self-start px-2.5 py-1 rounded-sm bg-elevated-charcoal border border-champagne-gold/40 text-champagne-gold uppercase">Athletic Conditioning</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-crisp-white">Ananya Rao</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-pretty">
+                  Sports physiologist leading VO2 max progression, energy system development, and high-output metabolic conditioning.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <a href="../auth-portal/MemberAuth.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-sm border border-champagne-gold/50 bg-transparent text-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:border-warm-amber-glow hover:bg-champagne-gold/10">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Book Private Assessment</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Coach 3 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-matte-charcoal border border-champagne-gold/25 rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[3/4] w-full overflow-hidden bg-obsidian-black border-b border-champagne-gold/25">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmAi_fnB0KY_4zwRFGkO4vLp1vKG-ZOkrpT9qu4SCwbIX7JFW8riOpcIjB5YpIMpK019IeBMFBDIFyHbn5y9iwykBXk_y_rMKIDcQKmhaUogN3oJY4GbyuWTr3mG1c0Zet1pJkHwlNuLckZ0RtpXrpMiccFcVxQpgF7u-qkygWQ-uri9_ERcPGeG4EYcJgUydV_OnLUUfcmO6Jexgpy9xSiLTebMMtS7gS25dljG1jP2F0-5o" alt="Kabir Malhotra, Director of Longevity and Mobility" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm inline-flex self-start px-2.5 py-1 rounded-sm bg-elevated-charcoal border border-champagne-gold/40 text-champagne-gold uppercase">Longevity &amp; Mobility</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-crisp-white">Kabir Malhotra</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-pretty">
+                  Biomechanics specialist focused on joint longevity, end-range articular strength, and thermal contrast recovery protocols.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <a href="../auth-portal/MemberAuth.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-sm border border-champagne-gold/50 bg-transparent text-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:border-warm-amber-glow hover:bg-champagne-gold/10">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Book Private Assessment</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-champagne-gold/25 bg-obsidian-black">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-headline text-label-sm text-silver-gray uppercase">AF / APEX FITNESS CLUB • WORLI SEA FACE, MUMBAI</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../landing-home/LandingHome.html" data-design-text-token="body-md" class="font-body text-body-md text-silver-gray hover:text-champagne-gold transition-colors duration-state-change">Home</a>
+          <a href="../membership-tiers/MembershipTiers.html" data-design-text-token="body-md" class="font-body text-body-md text-silver-gray hover:text-champagne-gold transition-colors duration-state-change">Memberships</a>
+          <a href="../member-dashboard/MemberDashboard.html" data-design-text-token="body-md" class="font-body text-body-md text-silver-gray hover:text-champagne-gold transition-colors duration-state-change">Dashboard</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

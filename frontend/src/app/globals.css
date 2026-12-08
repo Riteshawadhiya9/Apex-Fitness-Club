@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-obsidian-black: #0A0A0A;
+  --color-matte-charcoal: #141416;
+  --color-elevated-charcoal: #1B1B1D;
+  --color-charcoal-border: #303032;
+  --color-champagne-gold: #C5A059;
+  --color-on-champagne-gold: #0A0A0A;
+  --color-warm-amber-glow: #E5C17B;
+  --color-gold-muted: #412D00;
+  --color-gold-tint: #261900;
+  --color-crisp-white: #F5F5F7;
+  --color-silver-gray: #8E8E93;
+  --color-success: #4ADE80;
+  --color-on-success: #0A0A0A;
+  --color-error: #FF5449;
+  --color-on-error: #0A0A0A;
+
+  /* Border Radius */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-md: 48px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 64px;
+
+  /* Fonts */
+  --font-display: var(--font-cinzel), Cinzel, serif;
+  --font-headline: var(--font-cinzel), Cinzel, serif;
+  --font-title: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-label: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-mono: var(--font-source-code), "Source Code Pro", monospace;
+
+  /* Transitions */
+  --duration-state-change: 150ms;
+  --duration-surface-enter: 250ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --background: #0A0A0A;
+  --foreground: #F5F5F7;
+}
+
+/* Base resets & typography */
+html {
+  background-color: #0A0A0A;
+  color: #F5F5F7;
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F5F7;
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hairline border utilities (1px luxury styling) */
+.border-hairline {
+  border-width: 1px;
+  border-color: rgba(48, 48, 50, 0.8);
+}
+
+.border-hairline-gold {
+  border-width: 1px;
+  border-color: rgba(197, 160, 89, 0.25);
+}
+
+.border-hairline-gold-hover:hover {
+  border-color: rgba(197, 160, 89, 0.6);
+}
+
+/* Ambient VIP gold glow */
+.gold-glow {
+  box-shadow: 0 0 24px -4px rgba(197, 160, 89, 0.25);
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 40px -4px rgba(197, 160, 89, 0.35);
+}
+
+/* Monospace & Tabular numbers for financial and timestamp data */
+.tabular-numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for ultra-luxury aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303032;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}

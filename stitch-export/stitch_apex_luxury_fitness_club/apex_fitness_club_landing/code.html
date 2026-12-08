@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Fitness Club — Private Strength &amp; Recovery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#0A0A0A',
+        'matte-charcoal': '#141416',
+        'elevated-charcoal': '#1B1B1D',
+        'charcoal-border': '#303032',
+        'champagne-gold': '#C5A059',
+        'on-champagne-gold': '#0A0A0A',
+        'warm-amber-glow': '#E5C17B',
+        'gold-muted': '#412D00',
+        'gold-tint': '#261900',
+        'crisp-white': '#F5F5F7',
+        'silver-gray': '#8E8E93',
+        'success': '#4ADE80',
+        'on-success': '#0A0A0A',
+        'error': '#FF5449',
+        'on-error': '#0A0A0A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '80px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '3.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '2.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '1.6px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-black text-crisp-white font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-obsidian-black" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-obsidian-black/75 border-b border-champagne-gold/25">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Monogram -->
+        <a href="LandingHome.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-sm border border-champagne-gold/60 bg-matte-charcoal flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-champagne-gold tracking-widest">AF</span>
+          </div>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-crisp-white uppercase tracking-widest">APEX FITNESS CLUB</span>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#philosophy" data-design-text-token="label-lg" class="font-body text-label-lg text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change">Philosophy</a>
+          <a href="#facilities" data-design-text-token="label-lg" class="font-body text-label-lg text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change">Facilities</a>
+          <a href="../membership-tiers/MembershipTiers.html" data-design-text-token="label-lg" class="font-body text-label-lg text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change">Memberships</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="../auth-portal/MemberAuth.html" data-design-text-token="label-lg" class="font-body text-label-lg text-crisp-white hover:text-champagne-gold uppercase px-4 py-2.5 transition-colors duration-state-change">
+            Member Login
+          </a>
+          <a href="../membership-tiers/MembershipTiers.html" data-component-id="button-nav" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm border border-champagne-gold/60 bg-transparent text-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:border-warm-amber-glow hover:bg-champagne-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-amber-glow">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Join Club</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative min-h-[760px] flex items-center overflow-hidden border-b border-champagne-gold/25">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBybrM4eefaoZds6BAW60xB1AuP08jKYlbfe_ORTRQkZ_QNH44zKmP2IpsoNRy7xLsmnbpOSvGCWxxId1FO8uhEhxFIejRMzyptMX7uK6S4ptINZoDnaO1jCsDfmwW7BQLvZhqTgAoRIuyzaqlaYilO9otdtzYsTHQuSjefbHhWtdM4_qHxjdXfDx95I81SUMm3l68SaLdWRYNskh0JztGs6AQ79eUgJKgYsj0gH9UZjaHxyyZjGfD9S4Co" alt="Apex Fitness Club monolithic black-stone training sanctuary with warm linear LED lighting" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian-black/95 via-obsidian-black/75 to-obsidian-black/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-black via-transparent to-obsidian-black/50"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-xl py-section-lg w-full">
+          <div class="max-w-2xl flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Private Sanctuary • Mumbai • Limited to 300 Members</span>
+            <h1 data-design-text-token="display-xl" class="font-headline text-display-xl text-crisp-white uppercase text-balance">
+              ELEVATE YOUR STANDARD.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-silver-gray text-pretty max-w-prose">
+              An architectural sanctuary engineered for private strength training, thermal recovery suites, and bespoke performance coaching—strictly capped to preserve stillness and focus.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="../membership-tiers/MembershipTiers.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-8 py-4 rounded-sm bg-champagne-gold text-on-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:bg-warm-amber-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-amber-glow">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Explore Memberships</span>
+              </a>
+              <a href="#facilities" class="inline-flex items-center gap-2 px-6 py-4 rounded-sm border border-champagne-gold/30 bg-matte-charcoal/70 backdrop-blur-md text-crisp-white uppercase font-body hover:border-champagne-gold transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Tour Facilities</span>
+                <span class="material-symbols-outlined text-title-md text-champagne-gold" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Philosophy Strip -->
+      <section id="philosophy" class="border-b border-champagne-gold/25 bg-matte-charcoal/50">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section-md grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-champagne-gold tabular-nums">300</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-crisp-white uppercase">Member Cap</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-balance">Zero wait times on competition racks or recovery suites.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-champagne-gold tabular-nums">18,000 SQ FT</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-crisp-white uppercase">Monolithic Floor</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-balance">Acoustic basalt stone, warm linear lighting, and custom steel.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-champagne-gold tabular-nums">05:00 — 23:00</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-crisp-white uppercase">Private Access</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-balance">Biometric and digital QR pass entry with dedicated valet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facilities Showcase -->
+      <section id="facilities" class="max-w-7xl mx-auto px-gutter-xl py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-section-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Architectural Spaces</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-crisp-white uppercase">THE FACILITIES</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray max-w-md text-pretty">
+            Three purpose-built environments designed to support peak physical output and deliberate nervous-system restoration.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Facility 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-matte-charcoal border border-champagne-gold/25 rounded overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-elevated-charcoal">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAy_MMB1v8DE0GYjbKTMbmEyNm6zk_nKbPmk1JMx8UizLaNtbV-N0ieztemsv44FSGCuSxweMlsIka1OIWygH_F8eo4DelvR0LoeWyFnxP9IcncydzS_P5iMmjE1mFk4njJ1gI2itMq9OTuGf6wBwvjIutXhvqhnIBDA0A84UVodS55Mhj_SkLRYTgThQOX4dvi86M477zmYA1WHhYyF2HIwI_LH3erFs6R2fJBOZkmEQIrTEMkktMs6x_-ABlk0idL" alt="Bespoke Strength Floor" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+              <header class="flex flex-col items-start gap-2">
+                <span class="material-symbols-outlined text-title-lg text-champagne-gold shrink-0" aria-hidden="true">fitness_center</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-crisp-white">Bespoke Strength Floor</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-pretty">
+                Calibrated Eleiko competition plates, matte-black half racks, and custom knurled bars arranged with generous spatial clearance.
+              </p>
+            </div>
+          </article>
+
+          <!-- Facility 2 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-matte-charcoal border border-champagne-gold/25 rounded overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-elevated-charcoal">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA762QLgg-qZ_2HbsJvdsQAI81R5UzMOw6Sal8w-J3NG7GWCdWijR_w6JHsRWqJjm3QEooNaRcyxQdY6SJlrabfl5lUzFI0Pccdfkat-f2kTQJOgxrHKKXZhpygd1Tj4PY7sQP4_FptxQS_GHSUKlMMUZXtY6kKw20Sm-ISg1YvRqPm8u1yA2F7gSdIn3uOdDrfO_pgO_2e-cu35MkAf4j7X1iLmMh7xcg36-1yiXeIzBOhGYNmQdx38tEJrOfowr1T-bw" alt="Thermal Recovery and Sauna" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+              <header class="flex flex-col items-start gap-2">
+                <span class="material-symbols-outlined text-title-lg text-champagne-gold shrink-0" aria-hidden="true">spa</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-crisp-white">Thermal Recovery &amp; Sauna</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-pretty">
+                Finnish dry-heat cedar sauna, 6°C dark-slate cold plunge pools, and quiet compression lounges illuminated by warm cove light.
+              </p>
+            </div>
+          </article>
+
+          <!-- Facility 3 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-matte-charcoal border border-champagne-gold/25 rounded overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-elevated-charcoal">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBChiR0vTojLi3qdgLtJwPzOxBX4f7JbsHR_W727pdF7xy3tWfXf99w85iMLRTlO2HRUFxrtixvIx7YqKJO2AF0usoX1Sb4EYMUjaM9f1KpYLZEvo2gPsBovNM_85vR3C4sfYmysws0o-_t6byuTSSxwxUCb9QJTbkUJPDj8XnIO_XcDkN5wMg28y2iDfONdfM1kj8D8hUyvgCDH5fmZYyw1Ba__2dqeBluUn9hTrquey_jLBAEXt4O8KItFTVcIFSrYw" alt="Private Performance Coaching" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+              <header class="flex flex-col items-start gap-2">
+                <span class="material-symbols-outlined text-title-lg text-champagne-gold shrink-0" aria-hidden="true">person_pin</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-crisp-white">Private Performance Coaching</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-silver-gray text-pretty">
+                Dedicated one-on-one strength diagnostics, DEXA body composition tracking, and individualized nutritional programming.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-champagne-gold/25 bg-obsidian-black">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-headline text-label-sm text-silver-gray uppercase">AF / APEX FITNESS CLUB • WORLI SEA FACE, MUMBAI</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../membership-tiers/MembershipTiers.html" data-design-text-token="body-md" class="font-body text-body-md text-silver-gray hover:text-champagne-gold transition-colors duration-state-change">Memberships</a>
+          <a href="../auth-portal/MemberAuth.html" data-design-text-token="body-md" class="font-body text-body-md text-silver-gray hover:text-champagne-gold transition-colors duration-state-change">Member Portal</a>
+          <a href="../member-dashboard/MemberDashboard.html" data-design-text-token="body-md" class="font-body text-body-md text-silver-gray hover:text-champagne-gold transition-colors duration-state-change">Dashboard</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

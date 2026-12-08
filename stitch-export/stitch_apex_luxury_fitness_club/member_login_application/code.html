@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Portal — Apex Fitness Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#0A0A0A',
+        'matte-charcoal': '#141416',
+        'elevated-charcoal': '#1B1B1D',
+        'charcoal-border': '#303032',
+        'champagne-gold': '#C5A059',
+        'on-champagne-gold': '#0A0A0A',
+        'warm-amber-glow': '#E5C17B',
+        'gold-muted': '#412D00',
+        'gold-tint': '#261900',
+        'crisp-white': '#F5F5F7',
+        'silver-gray': '#8E8E93',
+        'success': '#4ADE80',
+        'on-success': '#0A0A0A',
+        'error': '#FF5449',
+        'on-error': '#0A0A0A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '80px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '3.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '2.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '1.6px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-black text-crisp-white font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12 bg-obsidian-black" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Atmospheric Image Panel -->
+    <aside class="relative lg:col-span-6 min-h-[420px] lg:min-h-[1024px] overflow-hidden border-b lg:border-b-0 lg:border-r border-champagne-gold/25 flex flex-col justify-between p-gutter-xl" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9y8VAH01lKRQDXeEGCPMd0qzhGnFSyFqCCO-tY1dsJl0ODqkGc0Ue4Lrk9m2s2B3Y2AvrvZaDBNlbupZ_fkD8uGO4PjZDcmgo3ewfTG7mdtxmFO9j3S6UsZT1GBlpj3mnnX_rkcDWFqV2AuOJN2hG_DKvrmq8dNnf1fz-Rdh3bO6tvRHfakrUx7bJDp__vd2LAYqe0AM5RzPJht3jz9O1L3XJ-so9ERaW9ld-TYb9mRUaW1YtozNXhw" alt="Moody detail of calibrated matte black and brushed gold barbell plates" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian-black via-obsidian-black/45 to-obsidian-black/60"></div>
+
+      <!-- Top Monogram -->
+      <div class="relative z-10">
+        <a href="../landing-home/LandingHome.html" class="inline-flex items-center gap-3">
+          <div class="w-10 h-10 rounded-sm border border-champagne-gold/60 bg-matte-charcoal/90 backdrop-blur-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-champagne-gold tracking-widest">AF</span>
+          </div>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-crisp-white uppercase tracking-widest">APEX FITNESS CLUB</span>
+        </a>
+      </div>
+
+      <!-- Bottom Gold Quote -->
+      <blockquote class="relative z-10 max-w-md flex flex-col gap-gutter-sm border-l border-champagne-gold pl-gutter-lg">
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-warm-amber-glow uppercase text-balance">
+          “DISCIPLINE IS ARCHITECTURAL. EVERY REP BUILDS THE MONUMENT.”
+        </p>
+        <footer data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">
+          Apex House Philosophy • Est. Mumbai
+        </footer>
+      </blockquote>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="lg:col-span-6 flex items-center justify-center p-gutter-xl bg-obsidian-black">
+      <div class="w-full max-w-md bg-matte-charcoal border border-champagne-gold/25 rounded p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-champagne-gold uppercase">Private Member Access</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-crisp-white uppercase">MEMBER PORTAL</h1>
+        </header>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Authentication mode" class="flex items-center gap-gutter-lg border-b border-charcoal-border mb-gutter-lg">
+            <button role="tab" id="tab-signin" type="button" aria-selected="true" aria-controls="panel-signin" tabindex="0" class="py-3 border-b-2 border-champagne-gold text-crisp-white uppercase transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Sign In</span>
+            </button>
+            <button role="tab" id="tab-apply" type="button" aria-selected="false" aria-controls="panel-apply" tabindex="-1" class="py-3 border-b-2 border-transparent text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Apply for Membership</span>
+            </button>
+          </div>
+
+          <!-- Tab Panel 1: Sign In -->
+          <form role="tabpanel" id="panel-signin" aria-labelledby="tab-signin" action="../member-dashboard/MemberDashboard.html" class="flex flex-col gap-gutter-md">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Email Address</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-silver-gray absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" placeholder="arjun.mehta@apexclub.in" inputmode="email" required class="w-full pl-11 pr-4 py-3 rounded-sm bg-obsidian-black border border-charcoal-border text-body-md text-crisp-white placeholder:text-silver-gray/60 focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Password</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-silver-gray absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                <input type="password" placeholder="Enter your password" autocomplete="current-password" required class="w-full pl-11 pr-4 py-3 rounded-sm bg-obsidian-black border border-charcoal-border text-body-md text-crisp-white placeholder:text-silver-gray/60 focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-silver-gray">Encrypted member session</span>
+              <a href="#reset" data-design-text-token="body-md" class="font-body text-body-md text-champagne-gold hover:text-warm-amber-glow transition-colors duration-state-change">Forgot password?</a>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-gutter-sm inline-flex items-center justify-center px-6 py-3.5 rounded-sm bg-champagne-gold text-on-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:bg-warm-amber-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-amber-glow">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Enter Member Portal</span>
+            </button>
+          </form>
+
+          <!-- Tab Panel 2: Apply for Membership (hidden by default) -->
+          <form role="tabpanel" id="panel-apply" aria-labelledby="tab-apply" action="../member-dashboard/MemberDashboard.html" class="hidden flex-col gap-gutter-md">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Full Name</span>
+              <input type="text" placeholder="Arjun Mehta" required class="w-full px-4 py-3 rounded-sm bg-obsidian-black border border-charcoal-border text-body-md text-crisp-white placeholder:text-silver-gray/60 focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Email Address</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-silver-gray absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" placeholder="arjun.mehta@apexclub.in" inputmode="email" required class="w-full pl-11 pr-4 py-3 rounded-sm bg-obsidian-black border border-charcoal-border text-body-md text-crisp-white placeholder:text-silver-gray/60 focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="tel" class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Phone Number</span>
+              <input type="tel" placeholder="+91 98204 51190" inputmode="tel" required class="w-full px-4 py-3 rounded-sm bg-obsidian-black border border-charcoal-border text-body-md text-crisp-white placeholder:text-silver-gray/60 focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-silver-gray uppercase">Create Password</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-silver-gray absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                <input type="password" placeholder="Minimum 10 characters" autocomplete="new-password" required class="w-full pl-11 pr-4 py-3 rounded-sm bg-obsidian-black border border-charcoal-border text-body-md text-crisp-white placeholder:text-silver-gray/60 focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-gutter-sm inline-flex items-center justify-center px-6 py-3.5 rounded-sm bg-champagne-gold text-on-champagne-gold uppercase font-body transition-colors duration-state-change ease-state-change hover:bg-warm-amber-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-amber-glow">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Submit Application</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabSignIn = document.getElementById('tab-signin');
+      const tabApply = document.getElementById('tab-apply');
+      const panelSignIn = document.getElementById('panel-signin');
+      const panelApply = document.getElementById('panel-apply');
+
+      function activate(mode) {
+        const isSignIn = mode === 'signin';
+        tabSignIn.setAttribute('aria-selected', isSignIn ? 'true' : 'false');
+        tabSignIn.tabIndex = isSignIn ? 0 : -1;
+        tabSignIn.className = isSignIn
+          ? 'py-3 border-b-2 border-champagne-gold text-crisp-white uppercase transition-colors duration-state-change'
+          : 'py-3 border-b-2 border-transparent text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change';
+
+        tabApply.setAttribute('aria-selected', !isSignIn ? 'true' : 'false');
+        tabApply.tabIndex = !isSignIn ? 0 : -1;
+        tabApply.className = !isSignIn
+          ? 'py-3 border-b-2 border-champagne-gold text-crisp-white uppercase transition-colors duration-state-change'
+          : 'py-3 border-b-2 border-transparent text-silver-gray hover:text-crisp-white uppercase transition-colors duration-state-change';
+
+        if (isSignIn) {
+          panelSignIn.classList.remove('hidden');
+          panelSignIn.classList.add('flex');
+          panelApply.classList.add('hidden');
+          panelApply.classList.remove('flex');
+        } else {
+          panelApply.classList.remove('hidden');
+          panelApply.classList.add('flex');
+          panelSignIn.classList.add('hidden');
+          panelSignIn.classList.remove('flex');
+        }
+      }
+
+      tabSignIn.addEventListener('click', function () { activate('signin'); });
+      tabApply.addEventListener('click', function () { activate('apply'); });
+    })();
+  </script>
+
+
+</body></html>
